@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МЯУР — котокафе | кофе, который мурчит</title>
+<meta name="description" content="Котокафе МЯУР: кофе, десерты и 12 котов из приюта. Часы антистресса после школы, любого кота можно забрать домой.">
+<style>
+/* ===== ПЕРЕМЕННЫЕ И БАЗА ===== */
+:root{--bg:#161009;--card:#231a11;--line:#3a2c1b;--beige:#e8d0a9;--cream:#f6ead3;--mut:#b3a186;--disp:"Playfair Display","Georgia",serif;--body:"Avenir Next","Segoe UI","Verdana",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--beige);color:#241a10}
+.container{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:78px 0}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:30px}
+h2 small{font-style:italic;color:var(--beige);font-size:.6em;font-weight:400}
+.sec-tag{display:inline-block;margin-bottom:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--beige)}
+.sec-tag::before{content:"🐾 "}
+.sec-head{text-align:center}
+/* ===== ШАПКА ===== */
+header{position:sticky;top:0;z-index:10;background:#161009ee;border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 22px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:1.6rem;color:var(--cream);text-decoration:none;letter-spacing:.04em}
+.logo em{font-style:normal;color:var(--beige)}
+.logo i{font-style:normal;font-size:.85em}
+nav{display:flex;gap:26px}
+nav a{color:#cbb894;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.14em;transition:color .2s}
+nav a:hover{color:var(--beige);text-decoration:underline;text-underline-offset:6px}
+/* ===== КНОПКИ (заглушки, никуда не ведут) ===== */
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;background:var(--beige);color:#241a10;font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);background:#f4dfba;box-shadow:0 12px 30px #e8d0a94d}
+.btn.ghost{background:transparent;border-color:#6b5636;color:var(--beige)}
+.btn.ghost:hover{background:#e8d0a91a;box-shadow:none}
+.btn.dark{background:#241a10;color:var(--cream)}
+.btn.dark:hover{background:#3a2c1b;box-shadow:0 12px 26px #00000066}
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+.hero{position:relative;overflow:hidden;padding:70px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.pill{display:inline-block;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--beige);margin-bottom:20px}
+.hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(2.6rem,5.8vw,4.4rem);line-height:1.05;margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--beige)}
+.hero .lead{color:var(--mut);font-size:1.08rem;max-width:46ch;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.hint{font-size:.85rem;color:var(--mut)}
+/* фото: файл кот-кафе лежит рядом с index.html, подложка спасает при отсутствии файла */
+.hero-photo{position:relative;border-radius:26px}
+.hero-photo::before{content:"🐈 ☕";display:grid;place-items:center;height:420px;font-size:80px;background:radial-gradient(circle at 30% 25%,#3c2d1c,#1d150d);border-radius:26px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px;border:1px solid var(--line)}
+.hero-photo::after{content:"";position:absolute;top:-30px;right:32px;width:16px;height:36px;border-radius:10px;background:linear-gradient(var(--beige),transparent);filter:blur(3px);opacity:.5;animation:steam 3s ease-in-out infinite} /* пар над чашкой */
+.sticker{position:absolute;top:-16px;left:-12px;transform:rotate(-6deg);background:var(--beige);color:#241a10;font-weight:700;font-size:.85rem;padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px #00000055}
+.paw{position:absolute;font-size:110px;opacity:.05;animation:floaty 9s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+@keyframes steam{0%{transform:translateY(8px);opacity:0}40%{opacity:.6}100%{transform:translateY(-14px);opacity:0}}
+/* ===== БЕГУЩАЯ СТРОКА ===== */
+.ticker{background:var(--beige);color:#241a10;overflow:hidden;padding:12px 0;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.1em}
+.tk{display:flex;gap:40px;width:max-content;animation:run 26s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+/* ===== ПОЧЕМУ МЫ ===== */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:#6b5636;box-shadow:0 16px 34px #00000055}
+.card .ico{font-size:34px}
+.card b{display:block;font-family:var(--disp);font-weight:600;font-size:1.3rem;color:var(--beige);margin:14px 0 10px}
+.card p{color:var(--mut);font-size:.95rem}
+/* ===== КОТ НЕДЕЛИ (портрет нарисован на чистом CSS) ===== */
+.cat-wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:42px}
+.cat-portrait{position:relative;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2b1a,#1d150d);border:1px solid var(--line)}
+.cat-tail{position:absolute;right:-4px;bottom:34px;width:60px;height:60px;border:12px solid #8a6644;border-color:transparent #8a6644 #8a6644 transparent;border-radius:50%;transform:rotate(45deg);transform-origin:left bottom;animation:wag 3s ease-in-out infinite}
+.cat-face{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:140px;height:118px;background:#8a6644;border-radius:48% 48% 46% 46%}
+.cat-face::before,.cat-face::after{content:"";position:absolute;top:-20px;border:20px solid transparent;border-bottom:30px solid #8a6644}
+.cat-face::before{left:8px;transform:rotate(-8deg);animation:twitch 6s ease-in-out infinite}
+.cat-face::after{right:8px;transform:rotate(8deg)}
+.eye{position:absolute;top:44px;width:15px;height:17px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#241a10 38%,#ffd98a 40%);animation:blink 4.5s infinite}
+.nose{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:14px;height:10px;background:#d99f7e;border-radius:40% 40% 60% 60%}
+.wh{position:absolute;height:2px;width:42px;background:#e8d0a955;border-radius:2px}
+.cat-name{font-family:var(--disp);font-size:clamp(1.9rem,3vw,2.6rem);margin:6px 0 12px}
+.cat-name span{font-style:italic;color:var(--beige);font-size:.55em}
+.cat-info p{color:var(--mut);max-width:52ch;margin-bottom:16px}
+.cat-facts{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--beige);margin-bottom:18px}
+.meter-wrap{max-width:340px;margin-bottom:22px}
+.meter-wrap small{color:var(--mut);font-size:.82rem}
+.meter{height:8px;background:#33281d;border-radius:99px;margin-top:6px}
+.meter i{display:block;height:100%;width:98%;background:var(--beige);border-radius:99px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes twitch{0%,80%,100%{transform:rotate(-8deg)}85%,95%{transform:rotate(-20deg)}}
+@keyframes wag{0%,100%{transform:rotate(45deg)}50%{transform:rotate(62deg)}}
+/* ===== ЦЕНЫ ===== */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;transition:transform .25s,border-color .25s}
+.price:hover{transform:translateY(-6px);border-color:#6b5636}
+.price h3{font-family:var(--disp);font-weight:600;font-size:1.35rem;color:var(--cream)}
+.sum{font-family:var(--disp);font-size:2.1rem;color:var(--beige)}
+.sum small{font-size:.42em;color:var(--mut);font-family:var(--body)}
+.price ul{list-style:none;color:var(--mut);font-size:.93rem;flex:1}
+.price li{padding:5px 0}
+.price li::before{content:"🐾 ";font-size:.8em}
+.price.hot{background:var(--beige);color:#2a1f14;border-color:var(--beige)}
+.price.hot .sum{color:#2a1f14}
+.price.hot ul,.price.hot .sum small{color:#5c4a30}
+.tag{position:absolute;top:-13px;right:24px;background:#241a10;color:var(--beige);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+/* ===== ОТЗЫВЫ ===== */
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s,border-color .25s}
+.review:hover{transform:translateY(-5px);border-color:#6b5636}
+.stars{color:#f0c06c;letter-spacing:3px;margin-bottom:12px}
+.review p{color:var(--cream);font-size:.98rem}
+.rev-who{display:flex;gap:12px;align-items:center;margin-top:18px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#3a2c1c;color:var(--beige);display:grid;place-items:center;font-family:var(--disp);font-size:1.1rem}
+.rev-who b{display:block;font-size:.9rem}
+.rev-who small{color:var(--mut);font-size:.78rem}
+/* ===== CTA-ПОЛОСА ===== */
+.cta{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:36px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(circle at 85% 15%,#332616,#1d150d)}
+.cta p{max-width:52ch}
+.cta b{font-family:var(--disp);font-size:1.25rem;font-weight:600}
+.cta span{display:block;color:var(--mut);font-size:.95rem;margin-top:6px}
+/* ===== ПОДВАЛ ===== */
+footer{background:#110c07;border-top:1px solid var(--line);padding:56px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px;margin-bottom:34px}
+footer h3{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--beige);margin-bottom:14px}
+footer p,footer a{color:var(--mut);font-size:.93rem;text-decoration:none}
+footer a{display:block;padding:3px 0;transition:color .2s}
+footer a:hover{color:var(--beige)}
+.foot-logo{font-family:var(--disp);font-size:1.5rem;color:var(--cream);margin-bottom:10px}
+.bottom{border-top:1px solid #241a10;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#7d6c55}
+/* ===== АДАПТИВ ===== */
+@media(max-width:860px){
+.hero-grid,.cat-wrap,.why-grid,.price-grid,.rev-grid,.foot-grid{grid-template-columns:1fr}
+.hero-photo::before{height:300px}
+.cat-wrap{padding:30px;justify-items:center;text-align:center}
+.cat-facts{justify-content:center}
+.meter-wrap{margin-inline:auto}
+nav{gap:14px} nav a{font-size:10px}
+.paw{display:none}
+.cta{justify-content:center;text-align:center}
+}
+/* ===== УВАЖЕНИЕ К НАСТРОЙКАМ ПОЛЬЗОВАТЕЛЯ: отключаем анимации ===== */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body id="top">
+
+<!-- ШАПКА: текстовый логотип и меню из трёх пунктов -->
+<header>
+  <div class="head-in">
+    <a class="logo" href="#top">МЯ<em>У</em>Р <i>🐾</i></a>
+    <nav>
+      <a href="#cat">Коты</a>
+      <a href="#prices">Цены</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН: заголовок, слоган, кнопка-заглушка и фото (файл рядом с index.html) -->
+<section class="hero">
+  <span class="paw" style="top:8%;left:2%">🐾</span>
+  <span class="paw" style="bottom:6%;left:44%;animation-delay:2s">🐾</span>
+  <div class="container hero-grid">
+    <div>
+      <span class="pill">🐾 котокафе в твоём городе</span>
+      <h1>Кофе, который <em>мурчит</em></h1>
+      <p class="lead">12 котов из приюта, свежая выпечка и самый тёплый подоконник в городе. Приходите за чашкой — останетесь ради мурчания.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#" title="Заглушка: скоро здесь появится форма брони">Оставить заявку</a>
+        <a class="btn ghost" href="#cat">Познакомиться с котами</a>
+      </div>
+      <p class="hint">☕ бронь занимает 30 секунд · оплата уже в кафе</p>
+    </div>
+    <div class="hero-photo">
+      <span class="sticker">12 хвостов ищут дом 🏠</span>
+      <img src="index.png.png" alt="Кот дремлет на подоконнике котокафе МЯУР рядом с чашкой кофе">
+    </div>
+  </div>
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА для живости и молодёжного ритма -->
+<div class="ticker">
+  <div class="tk">
+    <span>кофе, который мурчит 🐾 12 котов ищут дом 🐾 антистресс после школы 🐾 часть выручки — приюту 🐾 мяу-мяу-мяу 🐾</span>
+    <span aria-hidden="true">кофе, который мурчит 🐾 12 котов ищут дом 🐾 антистресс после школы 🐾 часть выручки — приюту 🐾 мяу-мяу-мяу 🐾</span>
+  </div>
+</div>
+
+<!-- БЛОК «ПОЧЕМУ МЫ»: три карточки преимуществ -->
+<section id="why">
+  <div class="container">
+    <div class="sec-head"><span class="sec-tag">почему мы</span><h2>Три причины зайти на мурр-кофе</h2></div>
+    <div class="why-grid">
+      <div class="card"><span class="ico">🏠</span><b>12 котов из приюта</b><p>Каждый хвост прошёл осмотр у ветеринара и очень ждёт человека. Понравился кот? Заберите его домой — поможем с оформлением.</p></div>
+      <div class="card"><span class="ico">🎧</span><b>Часы «антистресс»</b><p>По будням с 15:00 до 17:00 — тихая музыка, какао со скидкой и кот на коленях. Лучшая перезагрузка после школы и пар.</p></div>
+      <div class="card"><span class="ico">💛</span><b>Помогаем приюту</b><p>Часть выручки с каждой чашки отправляется в приют «Тёплый хвост». Пьёшь кофе — кормишь котов. Всё честно.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК «КОТ НЕДЕЛИ»: имя, характер и кнопка знакомства -->
+<section id="cat">
+  <div class="container cat-wrap">
+    <div class="cat-portrait" aria-hidden="true">
+      <div class="cat-tail"></div>
+      <div class="cat-face">
+        <span class="eye" style="left:32px"></span><span class="eye" style="right:32px"></span>
+        <span class="nose"></span>
+        <span class="wh" style="left:-34px;top:66px;transform:rotate(6deg)"></span>
+        <span class="wh" style="left:-34px;top:78px;transform:rotate(-4deg)"></span>
+        <span class="wh" style="right:-34px;top:66px;transform:rotate(-6deg)"></span>
+        <span class="wh" style="right:-34px;top:78px;transform:rotate(4deg)"></span>
+      </div>
+    </div>
+    <div class="cat-info">
+      <span class="sec-tag">кот недели · декабрь</span>
+      <h2 class="cat-name">Марс <span>— философ и обниматель</span></h2>
+      <p>Серьёзный с виду, но тает от первого же поглаживания. Любит пледы, подоконник у окна и когда ему читают вслух. Идеальный напарник для чашки какао и контрольной по алгебре.</p>
+      <div class="cat-facts"><span>🎂 3 года</span><span>🏠 из приюта «Тёплый хвост»</span><span>💤 суперсила — усыплять взглядом</span></div>
+      <div class="meter-wrap"><small>уровень обнимательности — 98%</small><div class="meter"><i></i></div></div>
+      <a class="btn ghost" href="#" title="Заглушка: скоро здесь будет запись на знакомство">Познакомиться с Марсом</a>
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК «ЦЕНЫ»: три тарифа с кнопками-заглушками -->
+<section id="prices">
+  <div class="container">
+    <div class="sec-head"><span class="sec-tag">цены</span><h2>Сколько стоит час мурчания</h2></div>
+    <div class="price-grid">
+      <div class="price">
+        <h3>Мурр-эспрессо</h3>
+        <div class="sum">390 ₽ <small>/ 30 минут</small></div>
+        <ul><li>любой напиток на выбор</li><li>обнимашки и фото с котами</li><li>штамп в карту мурчащих</li></ul>
+        <a class="btn" href="#" title="Заглушка">Выбрать</a>
+      </div>
+      <div class="price hot">
+        <span class="tag">хит недели</span>
+        <h3>Коточас</h3>
+        <div class="sum">690 ₽ <small>/ 60 минут</small></div>
+        <ul><li>напиток + фирменное печенье</li><li>программа «антистресс»</li><li>настолки с котонаставником</li></ul>
+        <a class="btn dark" href="#" title="Заглушка">Забронировать</a>
+      </div>
+      <div class="price">
+        <h3>Семейный</h3>
+        <div class="sum">1490 ₽ <small>/ 2 часа</small></div>
+        <ul><li>столик на компанию до 4 человек</li><li>4 напитка на выбор</li><li>экскурсия: как забрать кота домой</li></ul>
+        <a class="btn" href="#" title="Заглушка">Выбрать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК «ОТЗЫВЫ»: два выдуманных отзыва от целевой аудитории -->
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head"><span class="sec-tag">отзывы</span><h2>Что мурчат наши гости</h2></div>
+    <div class="rev-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Прихожу сюда после школы на „антистресс“. Час с Муркой — и контрольная уже не страшна. А какао тут вообще лучший в городе!»</p>
+        <div class="rev-who"><span class="avatar">С</span><div><b>Соня</b><small>14 лет, гостит каждую неделю</small></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Пришли всей семьёй в субботу: сын не отпускал Марса, дочь отказалась уходить. Тепло, уютно, коты довольные. Уже выбираем, кого забрать домой!»</p>
+        <div class="rev-who"><span class="avatar">И</span><div><b>Семья Ивановых</b><small>мама, папа и двое детей</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФИНАЛЬНЫЙ ПРИЗЫВ: ещё одна кнопка-заглушка -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="cta">
+      <p><b>Приходите на мурр-кофе 🐾</b><span>Первый визит — скидка 10% по кодовому слову «мяу». Коты уже ждут.</span></p>
+      <a class="btn" href="#" title="Заглушка: форма брони скоро появится">Оставить заявку</a>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДВАЛ: контакты, соцсети, копирайт -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">МЯУР 🐾</div>
+        <p>Котокафе, где кофе мурчит, а коты находят дом. Часть выручки — приюту «Тёплый хвост» 💛</p>
+      </div>
+      <div>
+        <h3>Контакты</h3>
+        <p>г. Котовск, ул. Пушистая, 12</p>
+        <a href="tel:+79005550112">+7 (900) 555-01-12</a>
+        <a href="mailto:hi@myaur.cafe">hi@myaur.cafe</a>
+        <p>ежедневно 9:00 — 22:00</p>
+      </div>
+      <div>
+        <h3>Соцсети</h3>
+        <a href="#">ВКонтакте</a>
+        <a href="#">Telegram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Котокафе «МЯУР». Кофе варим, котов гладим.</span>
+      <span>сделано с любовью и шерстью 🐾</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
